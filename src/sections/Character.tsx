@@ -104,7 +104,7 @@ export default function Character() {
 
                 <Banner>Histoire</Banner>
                 <p className="leading-relaxed text-inksoft">
-                  Diplômé d’un Master en informatique, j’ai découvert le web en stage en créant des sites sur
+                  Diplômé d’un Master II en informatique, j’ai découvert le web en stage en créant des sites sur
                   mesure. Depuis, je monte en niveau projet après projet : intégrations de maquettes,
                   mini-jeux en JavaScript, puis applications React déployées en ligne. Ma quête : livrer des
                   interfaces claires, responsives et agréables à utiliser.
