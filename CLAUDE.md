@@ -147,7 +147,7 @@ Il n'y a aucun fichier audio : les sons et la musique sont générés par le cod
 
 - **XAY Teahouse** n’a pas son code dans ce dépôt, il est présenté par ses liens `url` et `repo` dans `content.ts` comme les autres quêtes.
 - **Visuels WebP** : 9 grands visuels de `public/ui/` sont en WebP (qualité 90, transparence sans perte). Leurs PNG d’origine sont dans `_archive/ui/` : repartir de ces PNG pour une retouche ou une nouvelle conversion. `public/favicon.png` (192 × 192) reste en PNG, car le WebP n’est pas fiable partout pour une icône d’onglet.
-- **`_archive/`** : visuels et vidéos sans référence dans le code et PNG d’origine des visuels WebP, rangés dans `ui/` et `icons/` comme dans `public/`. Vite ne les copie pas dans `dist/`. Pour en réutiliser un, le remettre dans le sous-dossier correspondant de `public/`. Demander avant de les supprimer.
+- **`_archive/`** : visuels et vidéos sans référence dans le code et PNG d’origine des visuels WebP, rangés dans `ui/` et `icons/` comme dans `public/`. Vite ne les copie pas dans `dist/`. Ce dossier n’est pas versionné (voir `.gitignore`) et n’existe que sur ce PC. Pour en réutiliser un, le remettre dans le sous-dossier correspondant de `public/`. Demander avant de les supprimer.
 - **CV** : la source est `cv/cv.html`, le PDF publié est `public/cv-tefy.pdf`. La commande de génération (Windows et Edge) est dans `cv/README.md`.
 
 ## Mise en ligne

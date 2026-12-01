@@ -28,6 +28,6 @@ React 18 · Vite · TypeScript · Tailwind CSS v4 · Framer Motion
 - Succès : `src/data/achievements.ts` (`ACHIEVEMENTS`).
 - Types : `src/types/index.ts`.
 - Images : `public/ui/` (fond du hero, logo, décors ; les grands visuels sont en WebP) et `public/projects/` (captures).
-- `_archive/` : anciens visuels inutilisés et PNG d’origine des visuels convertis en WebP, gardés hors de `public/` pour ne pas être copiés dans `dist/`.
+- `_archive/` : anciens visuels inutilisés et PNG d’origine des visuels convertis en WebP, gardés hors de `public/` pour ne pas être copiés dans `dist/`. Ce dossier n’est pas versionné (voir `.gitignore`) et n’existe que sur ce PC.
 - CV : déposer le PDF dans `public/` et renseigner `profile.cv`.
 - Après déploiement : compléter `og:url`, `og:image`, `twitter:image` et `canonical` dans `index.html`.
