@@ -1,0 +1,41 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev",
+      "runtimeExecutable": "npm.cmd",
+      "runtimeArgs": ["run", "dev"],
+      "port": 5173
+    },
+    {
+      "name": "dev-couleur",
+      "runtimeExecutable": "npm.cmd",
+      "runtimeArgs": ["--prefix", "../portfolio-tefy-jeu-couleur", "run", "dev", "--", "--port", "5174", "--strictPort"],
+      "port": 5174
+    },
+    {
+      "name": "dev-ambre",
+      "runtimeExecutable": "npm.cmd",
+      "runtimeArgs": ["--prefix", "../portfolio-tefy-jeu-ambre", "run", "dev", "--", "--port", "5175", "--strictPort"],
+      "port": 5175
+    },
+    {
+      "name": "dev-vert",
+      "runtimeExecutable": "npm.cmd",
+      "runtimeArgs": ["--prefix", "../portfolio-tefy-jeu-vert", "run", "dev", "--", "--port", "5176", "--strictPort"],
+      "port": 5176
+    },
+    {
+      "name": "dev-hybride",
+      "runtimeExecutable": "npm.cmd",
+      "runtimeArgs": ["--prefix", "../portfolio-tefy-jeu-hybride", "run", "dev", "--", "--port", "5178", "--strictPort"],
+      "port": 5178
+    },
+    {
+      "name": "preview-subfolder",
+      "runtimeExecutable": "npx.cmd",
+      "runtimeArgs": ["vite", "preview", "--port", "4173", "--base", "/mon-portfolio/"],
+      "port": 4173
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<title>CV — Tefisoa Andrianaivorajoelina, développeur front-end React</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=IM+Fell+English+SC&display=swap" rel="stylesheet" />
+<style>
+  /* Source du CV. Export : voir cv/README.md */
+  @page { size: A4; margin: 0; }
+  :root {
+    --forest: #072b23;
+    --forest-2: #0b3f33;
+    --moss: #6f9a3e;
+    --gold: #ddc944;
+    --parchment: #f4eed3;
+    --ink: #10251f;
+    --muted: #4f5f58;
+    --line: #d9d2ae;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; height: 297mm; }
+  body {
+    font-family: 'Nunito', 'Segoe UI', Arial, sans-serif;
+    color: var(--ink);
+    font-size: 9.3pt;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background: #fff;
+  }
+  .page { display: grid; grid-template-columns: 70mm 1fr; width: 210mm; height: 297mm; overflow: hidden; }
+
+  /* ───────── Colonne gauche ───────── */
+  aside {
+    background: linear-gradient(180deg, var(--forest) 0%, var(--forest-2) 100%);
+    color: #e9e4c9;
+    padding: 12mm 7.5mm 10mm;
+    display: flex; flex-direction: column; gap: 6.2mm;
+  }
+  .photo {
+    width: 40mm; height: 40mm; margin: 0 auto 1mm;
+    border-radius: 50%; overflow: hidden;
+    border: 1.2mm solid var(--gold);
+    box-shadow: 0 0 0 0.6mm var(--forest), 0 0 0 1.1mm rgba(221,201,68,.35);
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transform: scale(1.12); }
+  aside h2 {
+    font-family: 'IM Fell English SC', Georgia, serif;
+    font-weight: 400; font-size: 13pt; letter-spacing: .06em;
+    color: var(--gold);
+    padding-bottom: 1.4mm; margin-bottom: 2.4mm;
+    border-bottom: .35mm solid rgba(221,201,68,.45);
+  }
+  .contact li { list-style: none; display: grid; grid-template-columns: 5mm 1fr; align-items: center; gap: 2mm; margin-bottom: 1.9mm; word-break: break-word; }
+  .contact svg { width: 4mm; height: 4mm; fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .contact a { color: inherit; text-decoration: none; }
+  .skills h3 { font-size: 8pt; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #b9c98f; margin: 2.4mm 0 1.2mm; }
+  .skills h3:first-of-type { margin-top: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.2mm; }
+  .chips span {
+    font-size: 8pt; font-weight: 700;
+    padding: .45mm 2.1mm; border-radius: 99px;
+    background: rgba(244,238,211,.1); border: .3mm solid rgba(244,238,211,.28);
+  }
+  .chips span.key { background: var(--gold); color: var(--forest); border-color: var(--gold); }
+  .lang li { list-style: none; display: flex; justify-content: space-between; margin-bottom: 1.4mm; }
+  .lang .lvl { display: flex; gap: 1mm; align-items: center; }
+  .lang .lvl i { width: 2.2mm; height: 2.2mm; transform: rotate(45deg); border: .3mm solid var(--gold); display: block; }
+  .lang .lvl i.on { background: var(--gold); }
+  .plain { list-style: none; }
+  .plain li { margin-bottom: 1mm; }
+  aside .spacer { flex: 1; }
+
+  /* ───────── Colonne droite ───────── */
+  main { padding: 12mm 11mm 10mm 10mm; display: flex; flex-direction: column; gap: 5.2mm; }
+  header .name { font-size: 21pt; font-weight: 900; letter-spacing: .01em; line-height: 1.05; color: var(--forest); }
+  header .name span { display: block; font-size: 12.5pt; font-weight: 700; color: var(--muted); letter-spacing: .02em; margin-top: 1mm; }
+  header .role {
+    display: inline-block; margin-top: 3mm;
+    font-size: 10.5pt; font-weight: 800; color: var(--forest);
+    background: var(--gold); padding: .8mm 3.5mm; border-radius: 1.2mm;
+  }
+  header .pitch { margin-top: 3.2mm; color: var(--muted); font-size: 9.4pt; }
+
+  main h2 {
+    display: flex; align-items: center; gap: 2.5mm;
+    font-family: 'IM Fell English SC', Georgia, serif; font-weight: 400;
+    font-size: 14pt; color: var(--forest); margin-bottom: 2.6mm;
+  }
+  main h2::after { content: ''; flex: 1; height: .35mm; background: var(--line); }
+  main h2::before { content: ''; width: 2.4mm; height: 2.4mm; transform: rotate(45deg); background: var(--gold); border: .3mm solid var(--forest); }
+
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; }
+  .project { border: .3mm solid var(--line); border-left: 1mm solid var(--moss); border-radius: 1.4mm; padding: 2.2mm 2.8mm; background: #fcfaf0; }
+  .project .top { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; }
+  .project strong { font-size: 10pt; color: var(--forest); }
+  .project .kind { font-size: 7.4pt; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--moss); white-space: nowrap; }
+  .project p { font-size: 8.5pt; color: var(--muted); margin: .8mm 0 1.2mm; line-height: 1.35; }
+  .project .stack { font-size: 7.8pt; font-weight: 700; color: var(--forest); }
+  .project .url { font-size: 7.6pt; color: var(--moss); text-decoration: none; display: block; margin-top: .6mm; }
+  .more { font-size: 8.3pt; color: var(--muted); margin-top: 2mm; }
+
+  .timeline { position: relative; padding-left: 5mm; }
+  .timeline::before { content: ''; position: absolute; left: 1.1mm; top: 1.5mm; bottom: 1.5mm; width: .35mm; background: var(--line); }
+  .item { position: relative; margin-bottom: 3mm; }
+  .item:last-child { margin-bottom: 0; }
+  .item::before { content: ''; position: absolute; left: -5mm; top: 1.3mm; width: 2.5mm; height: 2.5mm; border-radius: 50%; background: #fff; border: .6mm solid var(--moss); }
+  .item.web::before { background: var(--gold); border-color: var(--forest); }
+  .item .top { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+  .item strong { font-size: 10pt; color: var(--forest); }
+  .item .date { font-size: 8.3pt; font-weight: 800; color: var(--moss); white-space: nowrap; }
+  .item .place { font-size: 8.5pt; font-weight: 700; color: var(--muted); }
+  .item ul { margin: 1mm 0 0 4mm; }
+  .item li { margin-bottom: .4mm; font-size: 8.8pt; }
+
+  .edu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4mm; }
+  .edu div { border-top: .9mm solid var(--gold); background: #fcfaf0; padding: 2mm 2.6mm; border-radius: 0 0 1.4mm 1.4mm; }
+  .edu strong { display: block; font-size: 9.4pt; color: var(--forest); line-height: 1.2; }
+  .edu span { font-size: 8.3pt; color: var(--muted); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside>
+    <div class="photo"><img src="photo.jpg" alt="Photo de Tefisoa Andrianaivorajoelina" /></div>
+
+    <section>
+      <h2>Contact</h2>
+      <ul class="contact">
+        <li><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="https://wa.me/261344815932">+261 34 48 159 32 · WhatsApp</a></li>
+        <li><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><a href="mailto:mihajatefisoa@gmail.com">mihajatefisoa@gmail.com</a></li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.6 16 2.5a13.4 13.4 0 0 0-7 0C6.3.6 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.7c0 5.5 3.3 6.7 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/></svg><a href="https://github.com/tefisoamihaja">github.com/tefisoamihaja</a></li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Antananarivo, Madagascar<br />Ouvert au télétravail</span></li>
+      </ul>
+    </section>
+
+    <section class="skills">
+      <h2>Compétences</h2>
+      <h3>Front-end</h3>
+      <div class="chips"><span class="key">React</span><span>Hooks · Context API</span><span>Next.js</span><span class="key">JavaScript ES6+</span><span>TypeScript</span><span>HTML5 sémantique</span><span>CSS3 · Grid · Flexbox</span></div>
+      <h3>Style &amp; animation</h3>
+      <div class="chips"><span class="key">Tailwind CSS</span><span>CSS Modules</span><span>Framer Motion</span></div>
+      <h3>Outils &amp; services</h3>
+      <div class="chips"><span>Git · GitHub</span><span>Vite</span><span>Vercel</span><span>Supabase</span><span>Stripe</span></div>
+      <h3>Pratiques</h3>
+      <div class="chips"><span>Responsive mobile-first</span><span>Intégration de maquettes</span><span>Accessibilité</span><span>Notions UX / UI</span></div>
+    </section>
+
+    <section>
+      <h2>Langues</h2>
+      <ul class="lang">
+        <li>Français <span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
+        <li>Anglais <span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i></span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Centres d’intérêt</h2>
+      <ul class="plain"><li>Musique</li><li>Voyage</li></ul>
+    </section>
+  </aside>
+
+  <main>
+    <header>
+      <h1 class="name">ANDRIANAIVORAJOELINA<span>Mihajanavalona Tefisoa (Tefy)</span></h1>
+      <p class="role">Développeur front-end · React</p>
+      <p class="pitch">
+        Titulaire d’un Master II en informatique, je conçois des interfaces web claires, responsives et animées
+        avec React, Tailwind CSS et Framer Motion. Mes projets sont tous en ligne et leur code est public sur GitHub.
+        Je recherche un poste ou une mission front-end, sur place ou en télétravail.
+      </p>
+    </header>
+
+    <section>
+      <h2>Projets</h2>
+      <div class="projects">
+        <div class="project">
+          <div class="top"><strong>XAY Teahouse</strong><span class="kind">E-commerce</span></div>
+          <p>Boutique de thés : catalogue, panier, comptes clients, commandes et paiement Stripe.</p>
+          <div class="stack">Next.js · TypeScript · Tailwind v4 · Supabase · Stripe</div>
+          <a class="url" href="https://red-tea-shop.vercel.app/">red-tea-shop.vercel.app</a>
+        </div>
+        <div class="project">
+          <div class="top"><strong>Agency.AI</strong><span class="kind">Site vitrine</span></div>
+          <p>Site d’agence animé : thème clair / sombre, animations au défilement, formulaire de contact.</p>
+          <div class="stack">React · Tailwind v4 · Framer Motion</div>
+          <a class="url" href="https://agency-ai-ecru.vercel.app/">agency-ai-ecru.vercel.app</a>
+        </div>
+        <div class="project">
+          <div class="top"><strong>Music Player</strong><span class="kind">Application</span></div>
+          <p>Lecteur audio avec playlist ; état partagé via Context API et hooks personnalisés.</p>
+          <div class="stack">React · Context API · Custom hooks · Audio API</div>
+          <a class="url" href="https://audio-player-two-lyart.vercel.app/">audio-player-two-lyart.vercel.app</a>
+        </div>
+        <div class="project">
+          <div class="top"><strong>Portfolio-jeu</strong><span class="kind">Portfolio</span></div>
+          <p>Portfolio interactif façon RPG : parallaxe, succès à débloquer, navigation au clavier.</p>
+          <div class="stack">React · TypeScript · Tailwind v4 · Framer Motion</div>
+          <a class="url" href="https://github.com/tefisoamihaja">github.com/tefisoamihaja</a>
+        </div>
+      </div>
+      <p class="more">Aussi : TaskFlow (React, CSS Modules), intégrations Frontend Mentor et mini-jeux en JavaScript.</p>
+    </section>
+
+    <section>
+      <h2>Expérience</h2>
+      <div class="timeline">
+        <div class="item">
+          <div class="top"><strong>Transcripteur audio</strong><span class="date">2024 – 2025</span></div>
+          <div class="place">VOXENS</div>
+          <ul>
+            <li>Transcription fidèle d’enregistrements à plusieurs intervenants, malgré accents et bruit de fond.</li>
+            <li>Rigueur et souci du détail : relecture et vérification systématiques.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div class="top"><strong>Gestion de parc informatique</strong><span class="date">2018</span></div>
+          <div class="place">LYNX OVATION</div>
+          <ul>
+            <li>Installation, configuration et mise à jour des systèmes d’exploitation et logiciels.</li>
+            <li>Gestion des licences et inventaire du matériel dans une base de données.</li>
+          </ul>
+        </div>
+        <div class="item web">
+          <div class="top"><strong>Stage développement web</strong><span class="date">2017</span></div>
+          <div class="place">INSTAT Anosy</div>
+          <ul>
+            <li>Développement de sites sur mesure en HTML, CSS et JavaScript / jQuery.</li>
+            <li>Recueil des besoins directement auprès des clients et livraison de solutions adaptées.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Formation</h2>
+      <div class="edu">
+        <div><strong>Master II en informatique</strong><span>ISIME · 2023</span></div>
+        <div><strong>Licence en informatique</strong><span>ISIME · 2018</span></div>
+        <div><strong>Baccalauréat série A2</strong><span>2015</span></div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

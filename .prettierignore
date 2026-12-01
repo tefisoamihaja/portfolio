@@ -1,0 +1,7 @@
+dist
+node_modules
+_archive
+public
+cv
+package-lock.json
+*.md
