@@ -13,7 +13,6 @@ const SIZE = 640
 
 type Eye = { id: string; clip: string; lid: string; cx: number; cy: number }
 
-// Relevé sur l'avatar au style BD (lineart noir, aplats) : yeux de face, iris brun foncé
 const EYES: Eye[] = [
   {
     id: 'l',
@@ -58,7 +57,6 @@ export default function LivingAvatar({ alt, className = '' }: { alt: string; cla
   const box = useRef<HTMLDivElement>(null)
   const inView = useInView(box)
 
-  // Regard : valeurs lissées par un ressort
   const rawX = useMotionValue(0)
   const rawY = useMotionValue(0)
   const lookX = useSpring(rawX, { stiffness: 140, damping: 18, mass: 0.6 })
@@ -93,18 +91,20 @@ export default function LivingAvatar({ alt, className = '' }: { alt: string; cla
     }
   }, [inView, rawX, rawY])
 
-  // Clignement des yeux à intervalle irrégulier
   const [blink, setBlink] = useState(false)
   useEffect(() => {
     if (reduce) return
     let t: number
     let close: number | undefined
     const loop = () => {
-      t = window.setTimeout(() => {
-        setBlink(true)
-        close = window.setTimeout(() => setBlink(false), 140)
-        loop()
-      }, 2600 + Math.random() * 3200)
+      t = window.setTimeout(
+        () => {
+          setBlink(true)
+          close = window.setTimeout(() => setBlink(false), 140)
+          loop()
+        },
+        2600 + Math.random() * 3200,
+      )
     }
     loop()
     return () => {
@@ -146,7 +146,6 @@ export default function LivingAvatar({ alt, className = '' }: { alt: string; cla
             <g key={eye.id} clipPath={`url(#eye-clip-${eye.id}-${uid})`}>
               {/* blanc de l'œil (recouvre l'iris d'origine) */}
               <rect x={eye.cx - 30} y={eye.cy - 20} width="60" height="40" fill={`url(#eye-sclera-${uid})`} />
-              {/* iris + pupille qui suivent le curseur */}
               <motion.g style={{ x: lookX, y: lookY }}>
                 <circle cx={eye.cx} cy={eye.cy} r={IRIS_R} fill={`url(#eye-iris-${uid})`} />
                 <circle cx={eye.cx} cy={eye.cy} r={PUPIL_R} fill={COLORS.pupil} />

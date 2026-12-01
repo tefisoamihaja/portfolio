@@ -11,15 +11,18 @@ export const profile = {
   email: 'mihajatefisoa@gmail.com',
   // Numéro WhatsApp au format international, chiffres seulement (ex. '261341234567'). Vide = bouton masqué.
   whatsapp: '261344815932',
-  // À activer quand le CV sera prêt : placer le PDF dans public/ puis renseigner le chemin, ex. './cv-tefy.pdf'. Vide = bouton masqué.
+  // PDF placé dans public/. Vide = bouton masqué.
   cv: './cv-tefy.pdf',
 }
 
-/** Infos clés pour un recruteur, affichées dans la section « Avis de recrutement » */
-// Une info par papier épinglé sur le panneau. `tags` : affichés en étiquettes au lieu de `value`.
+/** Avis de recrutement : une info par papier épinglé sur le panneau */
 export const quickFacts: QuickFact[] = [
   { title: 'Statut', value: 'Disponible immédiatement', live: true, flavor: 'Prêt à partir en quête dès aujourd’hui.' },
-  { title: 'Type de contrat', value: 'CDI · CDD · Freelance', flavor: 'Poste en équipe ou mission ponctuelle : à toi de choisir la quête.' },
+  {
+    title: 'Type de contrat',
+    value: 'CDI · CDD · Freelance',
+    flavor: 'Poste en équipe ou mission ponctuelle : à toi de choisir la quête.',
+  },
   { title: 'Zone', value: 'Antananarivo, Madagascar', flavor: 'En télétravail ou sur place, dans ta guilde.' },
   {
     title: 'Outils',
@@ -158,9 +161,8 @@ export const otherProjects: Project[] = [
   },
 ]
 
-export const languages = ['Français : courant', 'Anglais : intermédiaire']
+const languages = ['Français : courant', 'Anglais : intermédiaire']
 
-/** Attributs de la fiche du personnage */
 export const attributes: Attribute[] = [
   ['Classe', 'Développeur front-end'],
   ['Spécialité', 'React · interfaces responsives'],
@@ -168,35 +170,160 @@ export const attributes: Attribute[] = [
   ['Langues', languages.join(' · ')],
 ]
 
-/* ───────── Version « jeu vidéo » ───────── */
-
 export const inventory: InventoryItem[] = [
-  { name: 'HTML5', icon: './icons/html.png', type: 'Langage', desc: 'Structure sémantique des pages : titres, repères de navigation, formulaires.', seenIn: 'Tous les projets' },
-  { name: 'CSS3', icon: './icons/css.png', type: 'Langage', desc: 'Grid, Flexbox, media queries et transitions pour des mises en page responsives.', seenIn: 'Radison, Sunnyside' },
-  { name: 'JavaScript', icon: './icons/javascript.png', type: 'Langage', desc: 'ES6+, manipulation du DOM, événements et logique d’interface.', seenIn: 'Juste Prix, Générateur de citations' },
-  { name: 'TypeScript', icon: './icons/typescript.png', type: 'Langage', desc: 'Bases du typage pour un code plus sûr. Ce portfolio est écrit en TypeScript.', seenIn: 'XAY Teahouse, ce portfolio' },
-  { name: 'React', icon: './icons/react.png', type: 'Bibliothèque', desc: 'Composants, hooks, hooks personnalisés et Context API.', seenIn: 'Agency.AI, Music Player, TaskFlow' },
-  { name: 'Tailwind CSS', icon: './icons/tailwind.png', type: 'Bibliothèque', desc: 'Styles utilitaires pour construire vite une interface cohérente.', seenIn: 'Agency.AI, To-Do List' },
-  { name: 'Framer Motion', icon: './icons/framer-motion.png', type: 'Bibliothèque', desc: 'Animations au défilement et micro-interactions.', seenIn: 'Agency.AI, ce portfolio' },
-  { name: 'CSS Modules', icon: './icons/css-modules.png', type: 'Bibliothèque', desc: 'Styles encapsulés par composant, sans conflit global.', seenIn: 'TaskFlow' },
-  { name: 'Git & GitHub', icon: './icons/git.png', type: 'Outil', desc: 'Versionnage du code ; chaque projet a son dépôt public.', seenIn: 'Tous les projets' },
-  { name: 'Vite', icon: './icons/vite.png', type: 'Outil', desc: 'Environnement de développement rapide pour les projets React.', seenIn: 'Projets React' },
+  {
+    name: 'HTML5',
+    icon: './icons/html.png',
+    type: 'Langage',
+    desc: 'Structure sémantique des pages : titres, repères de navigation, formulaires.',
+    seenIn: 'Tous les projets',
+  },
+  {
+    name: 'CSS3',
+    icon: './icons/css.png',
+    type: 'Langage',
+    desc: 'Grid, Flexbox, media queries et transitions pour des mises en page responsives.',
+    seenIn: 'Radison, Sunnyside',
+  },
+  {
+    name: 'JavaScript',
+    icon: './icons/javascript.png',
+    type: 'Langage',
+    desc: 'ES6+, manipulation du DOM, événements et logique d’interface.',
+    seenIn: 'Juste Prix, Générateur de citations',
+  },
+  {
+    name: 'TypeScript',
+    icon: './icons/typescript.png',
+    type: 'Langage',
+    desc: 'Bases du typage pour un code plus sûr. Ce portfolio est écrit en TypeScript.',
+    seenIn: 'XAY Teahouse, ce portfolio',
+  },
+  {
+    name: 'React',
+    icon: './icons/react.png',
+    type: 'Bibliothèque',
+    desc: 'Composants, hooks, hooks personnalisés et Context API.',
+    seenIn: 'Agency.AI, Music Player, TaskFlow',
+  },
+  {
+    name: 'Tailwind CSS',
+    icon: './icons/tailwind.png',
+    type: 'Bibliothèque',
+    desc: 'Styles utilitaires pour construire vite une interface cohérente.',
+    seenIn: 'Agency.AI, To-Do List',
+  },
+  {
+    name: 'Framer Motion',
+    icon: './icons/framer-motion.png',
+    type: 'Bibliothèque',
+    desc: 'Animations au défilement et micro-interactions.',
+    seenIn: 'Agency.AI, ce portfolio',
+  },
+  {
+    name: 'CSS Modules',
+    icon: './icons/css-modules.png',
+    type: 'Bibliothèque',
+    desc: 'Styles encapsulés par composant, sans conflit global.',
+    seenIn: 'TaskFlow',
+  },
+  {
+    name: 'Git & GitHub',
+    icon: './icons/git.png',
+    type: 'Outil',
+    desc: 'Versionnage du code ; chaque projet a son dépôt public.',
+    seenIn: 'Tous les projets',
+  },
+  {
+    name: 'Vite',
+    icon: './icons/vite.png',
+    type: 'Outil',
+    desc: 'Environnement de développement rapide pour les projets React.',
+    seenIn: 'Projets React',
+  },
   { name: 'Vercel', icon: './icons/vercel.png', type: 'Outil', desc: 'Mise en ligne des applications React.', seenIn: 'Projets React' },
-  { name: 'GitHub Pages', icon: './icons/github-pages.png', type: 'Outil', desc: 'Hébergement des projets HTML / CSS / JavaScript.', seenIn: 'Quêtes secondaires' },
+  {
+    name: 'GitHub Pages',
+    icon: './icons/github-pages.png',
+    type: 'Outil',
+    desc: 'Hébergement des projets HTML / CSS / JavaScript.',
+    seenIn: 'Quêtes secondaires',
+  },
   { name: 'Responsive', icon: './icons/responsive.png', type: 'Pratique', desc: 'Approche mobile-first : du smartphone au grand écran.' },
-  { name: 'Accessibilité', icon: './icons/accessibilite.png', type: 'Pratique', desc: 'Navigation au clavier, contrastes, textes alternatifs.' },
+  {
+    name: 'Accessibilité',
+    icon: './icons/accessibilite.png',
+    type: 'Pratique',
+    desc: 'Navigation au clavier, contrastes, textes alternatifs.',
+  },
   { name: 'UX / UI', icon: './icons/ux-ui.png', type: 'Pratique', desc: 'Notions d’ergonomie pour des interfaces claires et agréables.' },
 ]
 
 /** Étapes de la carte. `map` : position [x, y] dans un repère de 100 × 60, en zigzag comme un chemin de jeu */
 export const journey: JourneyStop[] = [
-  { year: '2015', title: 'Baccalauréat A2', place: 'Madagascar', kind: 'Formation', icon: './icons/bac.png', map: [10, 40], details: 'Point de départ de l’aventure.' },
-  { year: '2017', title: 'Stage développement web', place: 'INSTAT Anosy', kind: 'Expérience', icon: './icons/stage.png', map: [24, 18], details: 'Création de sites sur mesure en HTML, CSS et JavaScript / jQuery, en lien direct avec les clients.' },
-  { year: '2018', title: 'Licence en informatique', place: 'ISIME', kind: 'Formation', icon: './icons/licence.png', map: [37, 42], details: 'Bases solides en algorithmique, programmation et systèmes.' },
-  { year: '2018', title: 'Gestion de parc informatique', place: 'LYNX OVATION', kind: 'Expérience', icon: './icons/parc-info.png', map: [51, 20], details: 'Installation et mise à jour des systèmes, suivi des licences, inventaire du matériel.' },
-  { year: '2023', title: 'Master II en informatique', place: 'ISIME', kind: 'Formation', icon: './icons/master.png', map: [64, 43], details: 'Diplôme de niveau Bac+5.' },
-  { year: '2024', title: 'Transcripteur audio', place: 'VOXENS', kind: 'Expérience', icon: './icons/transcription.png', map: [77, 20], details: 'Transcription fidèle d’enregistrements multi-intervenants : rigueur et souci du détail (2024 – 2025).' },
-  { year: 'Auj.', title: 'Développeur front-end React', place: 'Antananarivo · télétravail', kind: 'Aujourd’hui', icon: './icons/react.png', map: [90, 40], details: 'Projets React en ligne et à la recherche de la prochaine quête : un poste, une mission ou un projet.' },
+  {
+    year: '2015',
+    title: 'Baccalauréat A2',
+    place: 'Madagascar',
+    kind: 'Formation',
+    icon: './icons/bac.png',
+    map: [10, 40],
+    details: 'Point de départ de l’aventure.',
+  },
+  {
+    year: '2017',
+    title: 'Stage développement web',
+    place: 'INSTAT Anosy',
+    kind: 'Expérience',
+    icon: './icons/stage.png',
+    map: [24, 18],
+    details: 'Création de sites sur mesure en HTML, CSS et JavaScript / jQuery, en lien direct avec les clients.',
+  },
+  {
+    year: '2018',
+    title: 'Licence en informatique',
+    place: 'ISIME',
+    kind: 'Formation',
+    icon: './icons/licence.png',
+    map: [37, 42],
+    details: 'Bases solides en algorithmique, programmation et systèmes.',
+  },
+  {
+    year: '2018',
+    title: 'Gestion de parc informatique',
+    place: 'LYNX OVATION',
+    kind: 'Expérience',
+    icon: './icons/parc-info.png',
+    map: [51, 20],
+    details: 'Installation et mise à jour des systèmes, suivi des licences, inventaire du matériel.',
+  },
+  {
+    year: '2023',
+    title: 'Master II en informatique',
+    place: 'ISIME',
+    kind: 'Formation',
+    icon: './icons/master.png',
+    map: [64, 43],
+    details: 'Diplôme de niveau Bac+5.',
+  },
+  {
+    year: '2024',
+    title: 'Transcripteur audio',
+    place: 'VOXENS',
+    kind: 'Expérience',
+    icon: './icons/transcription.png',
+    map: [77, 20],
+    details: 'Transcription fidèle d’enregistrements multi-intervenants : rigueur et souci du détail (2024 – 2025).',
+  },
+  {
+    year: 'Auj.',
+    title: 'Développeur front-end React',
+    place: 'Antananarivo · télétravail',
+    kind: 'Aujourd’hui',
+    icon: './icons/react.png',
+    map: [90, 40],
+    details: 'Projets React en ligne et à la recherche de la prochaine quête : un poste, une mission ou un projet.',
+  },
 ]
 
 /** Répliques de la taverne, chacune associée à une expression de `EXPRESSIONS` (TalkingAvatar.tsx) */

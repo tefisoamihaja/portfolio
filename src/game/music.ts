@@ -23,13 +23,28 @@ const CHORDS: number[][] = [
 
 // Mélodie : [croche de départ, note MIDI, durée en croches]
 const MELODY: [number, number, number][] = [
-  [0, 72, 3], [3, 69, 1], [4, 77, 4],
-  [8, 76, 3], [11, 74, 1], [12, 72, 4],
-  [16, 74, 2], [18, 77, 2], [20, 81, 4],
-  [24, 79, 3], [27, 77, 1], [28, 74, 4],
-  [32, 72, 3], [35, 74, 1], [36, 77, 4],
-  [40, 79, 2], [42, 76, 2], [44, 72, 4],
-  [48, 74, 3], [51, 77, 1], [52, 74, 2], [54, 70, 2],
+  [0, 72, 3],
+  [3, 69, 1],
+  [4, 77, 4],
+  [8, 76, 3],
+  [11, 74, 1],
+  [12, 72, 4],
+  [16, 74, 2],
+  [18, 77, 2],
+  [20, 81, 4],
+  [24, 79, 3],
+  [27, 77, 1],
+  [28, 74, 4],
+  [32, 72, 3],
+  [35, 74, 1],
+  [36, 77, 4],
+  [40, 79, 2],
+  [42, 76, 2],
+  [44, 72, 4],
+  [48, 74, 3],
+  [51, 77, 1],
+  [52, 74, 2],
+  [54, 70, 2],
   [56, 72, 8],
 ]
 
@@ -50,7 +65,6 @@ function setup() {
   ctx = new AudioContext()
   master = ctx.createGain()
   master.gain.value = 0
-  // Adoucit l'ensemble
   const lp = ctx.createBiquadFilter()
   lp.type = 'lowpass'
   lp.frequency.value = 2600
@@ -121,11 +135,9 @@ function scheduleStep(s: number, t: number) {
       voice(midi(n + 12), t, barDur, { type: 'triangle', vol: 0.012, attack: 1.2, release: 1.6, detune: -6 })
       voice(midi(n + 12), t, barDur, { type: 'sine', vol: 0.014, attack: 1.2, release: 1.6, detune: 6 })
     })
-    // Basse
     voice(midi(chord[0] - 12), t, barDur * 0.9, { type: 'sine', vol: 0.05, attack: 0.08, release: 0.8 })
   }
 
-  // Arpège (sur chaque croche)
   const tones = [chord[0] + 12, chord[2] + 12, chord[0] + 24, chord[1] + 24]
   voice(midi(tones[ARP[inBar]]), t, STEP * 0.6, { type: 'triangle', vol: 0.018, attack: 0.01, release: 0.5, send: 0.6 })
 
@@ -151,6 +163,15 @@ function tick() {
       loop++
     }
   }
+}
+
+/** Fondu du volume général, depuis sa valeur actuelle */
+function fadeTo(level: number, seconds: number) {
+  if (!ctx || !master) return
+  const now = ctx.currentTime
+  master.gain.cancelScheduledValues(now)
+  master.gain.setValueAtTime(master.gain.value, now)
+  master.gain.linearRampToValueAtTime(level, now + seconds)
 }
 
 function resumeOnGesture() {
@@ -180,12 +201,9 @@ export const music = {
         ctx.resume()
         resumeOnGesture()
       }
-      const now = ctx.currentTime
-      master.gain.cancelScheduledValues(now)
-      master.gain.setValueAtTime(master.gain.value, now)
-      master.gain.linearRampToValueAtTime(VOLUME, now + 3)
+      fadeTo(VOLUME, 3)
       if (timer === null) {
-        nextTime = now + 0.1
+        nextTime = ctx.currentTime + 0.1
         step = 0
         loop = 0
         timer = window.setInterval(tick, 200)
@@ -200,10 +218,7 @@ export const music = {
     if (!ctx || !master || !playing) return
     playing = false
     document.removeEventListener('visibilitychange', onVisibility)
-    const now = ctx.currentTime
-    master.gain.cancelScheduledValues(now)
-    master.gain.setValueAtTime(master.gain.value, now)
-    master.gain.linearRampToValueAtTime(0, now + 1.2)
+    fadeTo(0, 1.2)
     window.setTimeout(() => {
       if (playing) return
       if (timer !== null) window.clearInterval(timer)

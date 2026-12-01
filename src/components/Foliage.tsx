@@ -1,12 +1,11 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { motion, useReducedMotion, type Variants } from 'framer-motion'
+import { rand } from '../utils/rand'
 
 /*
  * Végétation décorative des sections, dans la DA du site :
- * aplats verts (citron / mousse / vert foncé / bleu-vert), feuilles en deux tons
+ * aplats verts (citron / mousse / vert foncé), feuilles en deux tons
  * avec nervures claires, trait encre FIN (1 à 1,5 px).
- * Formes inspirées de références : liane bouclée à petites feuilles pointues,
- * branche de vigne à feuilles dentelées et vrilles.
  *
  * Animation : à chaque fois que la section entre à l'écran (aller ou retour),
  * les lianes se déroulent et les branches sortent du bord.
@@ -18,16 +17,12 @@ const C = {
   lime: '#a6c83f',
   moss: '#7faf39',
   dark: '#557f2c',
-  teal: '#5a9466',
-  tealDark: '#3f7250',
   vein: '#dcec9a',
   stem: '#8cb83a',
   wood: '#8c7c3c',
   woodLight: '#b0a256',
 }
-/** Trait encre fin */
 const OUT = { stroke: INK, strokeWidth: 1.3, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
-/** Nervure claire */
 const VEIN = { stroke: C.vein, strokeWidth: 1.2, strokeLinecap: 'round' as const, fill: 'none' }
 
 const grow = (delay: number): Variants => ({
@@ -39,13 +34,13 @@ const draw = (delay: number, duration = 1.2): Variants => ({
   show: { pathLength: 1, transition: { duration, ease: 'easeOut', delay } },
 })
 /** Origine de la transformation à la base de la forme */
-const base = (ox = '50%', oy = '100%') => ({ transformBox: 'fill-box' as const, transformOrigin: `${ox} ${oy}` })
+const FROM_BASE = { transformBox: 'fill-box', transformOrigin: '50% 100%' } as const
 
 /** Place une forme (dessinée pointe vers le haut, base en 0,0) et la fait pousser depuis sa base */
 function Grow({ x, y, r, s = 1, delay, children }: { x: number; y: number; r: number; s?: number; delay: number; children: ReactNode }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
-      <motion.g variants={grow(delay)} style={base('50%', '100%')}>
+      <motion.g variants={grow(delay)} style={FROM_BASE}>
         {children}
       </motion.g>
     </g>
@@ -54,7 +49,7 @@ function Grow({ x, y, r, s = 1, delay, children }: { x: number; y: number; r: nu
 
 /* ───────── feuilles (pointe vers le haut, base en 0,0) ───────── */
 
-/** Petite feuille pointue sur pétiole (liane, réf. 1) */
+/** Petite feuille pointue sur pétiole (liane) */
 function PointLeaf({ tone = 0 }: { tone?: number }) {
   const [a, b] = tone % 2 ? [C.lime, C.moss] : [C.moss, C.dark]
   return (
@@ -68,7 +63,7 @@ function PointLeaf({ tone = 0 }: { tone?: number }) {
   )
 }
 
-/** Feuille de vigne à trois lobes dentelés (réf. 3) */
+/** Feuille de vigne à trois lobes dentelés */
 const GRAPE_LEFT =
   'M0 0L-10 -2L-17 -3L-24 -8L-19 -10L-22 -14L-17 -14L-24 -20L-30 -26L-23 -26L-20 -30L-15 -27L-10 -24L-13 -30L-11 -35L-7 -37L-6 -42L0 -47'
 const GRAPE_RIGHT = 'L6 -42L7 -37L11 -35L13 -30L10 -24L15 -27L20 -30L23 -26L30 -26L24 -20L17 -14L22 -14L19 -10L24 -8L17 -3L10 -2Z'
@@ -93,11 +88,39 @@ const curl = (x: number, y: number, dir: 1 | -1, s = 1) =>
   `M${x} ${y}c${4 * dir * s} ${-3 * s} ${9 * dir * s} ${-1 * s} ${9 * dir * s} ${4 * s}s${-5 * dir * s} ${7 * s} ${-8 * dir * s} ${3 * s} ${1 * dir * s} ${-5 * s} ${3 * dir * s} ${-4 * s}`
 
 /** Tige verte au trait fin : contour encre + aplat vert, se dessine progressivement */
-function Stem({ d, width = 3, delay, duration = 1.2, color = C.stem }: { d: string; width?: number; delay: number; duration?: number; color?: string }) {
+function Stem({
+  d,
+  width = 3,
+  delay,
+  duration = 1.2,
+  color = C.stem,
+}: {
+  d: string
+  width?: number
+  delay: number
+  duration?: number
+  color?: string
+}) {
   return (
     <>
-      <motion.path d={d} fill="none" stroke={INK} strokeWidth={width + 2} strokeLinecap="round" strokeLinejoin="round" variants={draw(delay, duration)} />
-      <motion.path d={d} fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" variants={draw(delay, duration)} />
+      <motion.path
+        d={d}
+        fill="none"
+        stroke={INK}
+        strokeWidth={width + 2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        variants={draw(delay, duration)}
+      />
+      <motion.path
+        d={d}
+        fill="none"
+        stroke={color}
+        strokeWidth={width}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        variants={draw(delay, duration)}
+      />
     </>
   )
 }
@@ -105,11 +128,11 @@ function Stem({ d, width = 3, delay, duration = 1.2, color = C.stem }: { d: stri
 /* ───────── éléments composés ───────── */
 
 /**
- * Liane bouclée (réf. 1), avec rameaux et vrilles.
+ * Liane bouclée, avec rameaux et vrilles.
  * Elle sort du bord de la page (gauche, ou droite avec side="right"), fait une courbe
  * vers l'intérieur puis pend : son départ n'est jamais coupé par le haut de la section.
  */
-export function Vine({
+function Vine({
   length = 360,
   delay = 0,
   side = 'left',
@@ -124,20 +147,18 @@ export function Vine({
   className?: string
 }) {
   const r = (n: number) => rand(seed * 31.7 + n)
-  // forme propre à cette liane
   const reach = 45 + r(1) * 55 // distance du bord avant de pendre
   const lift = 8 + r(2) * 34 // hauteur de l'arc de départ
   const amp = 7 + r(3) * 16 // amplitude des ondulations
   const per = 30 + r(4) * 34 // longueur d'onde
   const phase = r(5) * Math.PI * 2
   const lean = (r(6) - 0.5) * 90 // la liane penche vers la gauche ou la droite en descendant
-  const cx = reach
-  const xAt = (y: number) => cx + amp * (Math.sin(y / per + phase) - Math.sin(phase)) + lean * (y / length) ** 1.4
+  const xAt = (y: number) => reach + amp * (Math.sin(y / per + phase) - Math.sin(phase)) + lean * (y / length) ** 1.4
   const pts: string[] = []
   for (let y = 0; y <= length; y += 6) pts.push(`${xAt(y).toFixed(1)} ${y}`)
   // départ : depuis le bord (x < 0), arc plus ou moins haut puis retombe dans la partie pendante
   const top = -lift - 10
-  const main = `M-12 ${(top * 0.45).toFixed(1)}C${(reach * 0.25).toFixed(1)} ${top.toFixed(1)} ${(reach * 0.7).toFixed(1)} ${(top - 4).toFixed(1)} ${cx.toFixed(1)} -10C${(cx + 2).toFixed(1)} -6 ${cx.toFixed(1)} -3 ${xAt(0).toFixed(1)} 0 L${pts.join(' L')}`
+  const main = `M-12 ${(top * 0.45).toFixed(1)}C${(reach * 0.25).toFixed(1)} ${top.toFixed(1)} ${(reach * 0.7).toFixed(1)} ${(top - 4).toFixed(1)} ${reach.toFixed(1)} -10C${(reach + 2).toFixed(1)} -6 ${reach.toFixed(1)} -3 ${xAt(0).toFixed(1)} 0 L${pts.join(' L')}`
   const entryLeaves = [0.2, 0.48, 0.75].map((t, i) => ({
     x: reach * t,
     y: top * (0.55 + 0.4 * Math.sin(Math.PI * t)) + 2,
@@ -188,7 +209,14 @@ export function Vine({
       {twigs.map((t) => (
         <g key={t.i}>
           <Stem d={t.d} width={2} delay={delay + 0.3 + t.i * 0.15} duration={0.6} />
-          <motion.path d={t.curl} fill="none" stroke={C.stem} strokeWidth={1.8} strokeLinecap="round" variants={draw(delay + 0.8 + t.i * 0.15, 0.5)} />
+          <motion.path
+            d={t.curl}
+            fill="none"
+            stroke={C.stem}
+            strokeWidth={1.8}
+            strokeLinecap="round"
+            variants={draw(delay + 0.8 + t.i * 0.15, 0.5)}
+          />
           <motion.path d={t.curl} fill="none" {...OUT} strokeWidth={0.8} variants={draw(delay + 0.8 + t.i * 0.15, 0.5)} />
           {t.leaves.map((l, j) => (
             <Grow key={j} x={l.x} y={l.y} r={l.r} s={0.9} delay={delay + 0.6 + t.i * 0.15 + j * 0.1}>
@@ -202,14 +230,20 @@ export function Vine({
           <PointLeaf tone={l.i} />
         </Grow>
       ))}
-      {/* bout de liane enroulé */}
-      <motion.path d={curl(xAt(length), length, r(500) > 0.5 ? 1 : -1, 1 + r(501) * 0.5)} fill="none" stroke={C.stem} strokeWidth={2.4} strokeLinecap="round" variants={draw(delay + 1.4, 0.4)} />
+      <motion.path
+        d={curl(xAt(length), length, r(500) > 0.5 ? 1 : -1, 1 + r(501) * 0.5)}
+        fill="none"
+        stroke={C.stem}
+        strokeWidth={2.4}
+        strokeLinecap="round"
+        variants={draw(delay + 1.4, 0.4)}
+      />
     </svg>
   )
 }
 
-/** Branche de vigne qui sort d'un bord latéral (réf. 3), feuilles dentelées et vrilles */
-export function Branch({ side = 'left', delay = 0, className = '' }: { side?: 'left' | 'right'; delay?: number; className?: string }) {
+/** Branche de vigne qui sort d'un bord latéral, feuilles dentelées et vrilles */
+function Branch({ side = 'left', delay = 0, className = '' }: { side?: 'left' | 'right'; delay?: number; className?: string }) {
   const d = 'M-6 74C50 66 110 84 170 66S260 40 320 50'
   const leaves = [
     { x: 54, y: 72, r: -165, s: 1.15 },
@@ -224,13 +258,30 @@ export function Branch({ side = 'left', delay = 0, className = '' }: { side?: 'l
     { x: 320, y: 50, dir: 1 as const },
   ]
   return (
-    <svg viewBox="0 0 340 130" className={className} aria-hidden="true" overflow="visible" style={side === 'right' ? { transform: 'scaleX(-1)' } : undefined}>
+    <svg
+      viewBox="0 0 340 130"
+      className={className}
+      aria-hidden="true"
+      overflow="visible"
+      style={side === 'right' ? { transform: 'scaleX(-1)' } : undefined}
+    >
       <Stem d={d} width={5} delay={delay} duration={1} color={C.wood} />
-      <motion.path d={d} fill="none" stroke={C.woodLight} strokeWidth={1.4} strokeLinecap="round" strokeDasharray="14 26" variants={draw(delay + 0.1, 1)} />
+      <motion.path
+        d={d}
+        fill="none"
+        stroke={C.woodLight}
+        strokeWidth={1.4}
+        strokeLinecap="round"
+        strokeDasharray="14 26"
+        variants={draw(delay + 0.1, 1)}
+      />
       {curls.map((c, i) => (
         <motion.path
           key={i}
-          d={`M${c.x} ${c.y}c${4 * c.dir} -8 ${8 * c.dir} -14 ${14 * c.dir} -18` + curl(c.x + 14 * c.dir, c.y - 18, c.dir, 0.9).replace(/^M[^c]+/, '')}
+          d={
+            `M${c.x} ${c.y}c${4 * c.dir} -8 ${8 * c.dir} -14 ${14 * c.dir} -18` +
+            curl(c.x + 14 * c.dir, c.y - 18, c.dir, 0.9).replace(/^M[^c]+/, '')
+          }
           fill="none"
           stroke={C.stem}
           strokeWidth={1.8}
@@ -249,15 +300,11 @@ export function Branch({ side = 'left', delay = 0, className = '' }: { side?: 'l
 
 /* ───────── lumières scintillantes ───────── */
 
-/** Pseudo-aléatoire fixe : chaque section a toujours les mêmes lumières */
-const rand = (n: number) => {
-  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453
-  return x - Math.floor(x)
-}
+const SPARK_COUNT = 22
 
 /** Lumières (lucioles) réparties un peu partout dans la section, derrière les cartes */
-function Sparks({ seed, count = 22 }: { seed: number; count?: number }) {
-  const sparks = Array.from({ length: count }, (_, i) => {
+function Sparks({ seed }: { seed: number }) {
+  const sparks = Array.from({ length: SPARK_COUNT }, (_, i) => {
     const k = seed * 100 + i
     const far = rand(k * 1.7) < 0.35 // ~1/3 plus loin : plus petites et floues
     return {
@@ -293,7 +340,7 @@ type Piece =
    Les lianes sont descendues de quelques % pour que leur départ ne soit pas coupé par le haut de la section. */
 const VINE = 'w-[110px] md:w-[200px]'
 const BRANCH = 'w-[200px] sm:w-[280px] md:w-[420px]'
-const PRESETS: Record<string, Piece[]> = {
+const PRESETS = {
   personnage: [
     { kind: 'vine', className: `${VINE} left-0 top-[3%]`, side: 'left', length: 420 },
     { kind: 'vine', className: `${VINE} left-0 top-[42%] hidden md:block`, side: 'left', length: 240, delay: 0.3 },
@@ -322,14 +369,15 @@ const PRESETS: Record<string, Piece[]> = {
     { kind: 'vine', className: `${VINE} right-0 top-[3%]`, side: 'right', length: 360, delay: 0.15 },
     { kind: 'branch', className: `${BRANCH} left-0 top-[45%] hidden md:block`, side: 'left', delay: 0.25 },
   ],
-}
+} satisfies Record<string, Piece[]>
 
 /**
  * À placer en premier enfant d'une section `relative isolate`.
  * Les pièces sont en -z-10 : au-dessus du fond de la section, derrière les cartes.
  */
 export default function SectionFoliage({ section }: { section: keyof typeof PRESETS }) {
-  const pieces = PRESETS[section] ?? []
+  const pieces: Piece[] = PRESETS[section]
+  const seed = Object.keys(PRESETS).indexOf(section) + 1
   const reduce = useReducedMotion()
   return (
     <motion.div
@@ -340,11 +388,10 @@ export default function SectionFoliage({ section }: { section: keyof typeof PRES
       // rejoué à chaque passage : la végétation repousse quand on revient sur la section
       viewport={{ once: false, amount: 0.12 }}
     >
-      <Sparks seed={Object.keys(PRESETS).indexOf(section) + 1} />
+      <Sparks seed={seed} />
       {pieces.map((p, i) => {
         const cls = `absolute ${p.className}`
-        if (p.kind === 'vine')
-          return <Vine key={i} length={p.length} delay={p.delay} side={p.side} seed={(Object.keys(PRESETS).indexOf(section) + 1) * 10 + i} className={cls} />
+        if (p.kind === 'vine') return <Vine key={i} length={p.length} delay={p.delay} side={p.side} seed={seed * 10 + i} className={cls} />
         return <Branch key={i} side={p.side} delay={p.delay} className={cls} />
       })}
     </motion.div>

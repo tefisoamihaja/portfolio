@@ -20,8 +20,8 @@ npm run format     # Prettier : met en forme tous les fichiers (format:check vé
 
 - Il n'y a pas de tests automatisés. Après une modification : lancer `npm run lint` et `npm run build`, puis vérifier dans le navigateur, sur mobile et sur ordinateur.
 - Ouvrir `index.html` par double-clic ne fonctionne pas : il faut passer par un serveur.
-- Git est initialisé en local (branche `main`), sans dépôt distant. Ne rien pousser sans accord.
-- ESLint : `eslint.config.js`. Prettier : `.prettierrc.json`. Une partie du code n'a pas encore été mise en forme avec Prettier : faire un premier commit avant de lancer `npm run format` sur tout le projet.
+- Git : branche `main`, dépôt distant `origin` sur GitHub. Ne rien pousser sans accord.
+- ESLint : `eslint.config.js`. Prettier : `.prettierrc.json`. Tout le code est mis en forme : `npm run format:check` doit réussir.
 - `.claude/launch.json` : utiliser la configuration `dev`. Les configurations `dev-couleur`, `dev-ambre`, `dev-vert` et `dev-hybride` visent des dossiers voisins **qui ne sont pas dans l'archive**. Les commandes `npm.cmd` / `npx.cmd` sont pour Windows ; sur macOS ou Linux, les remplacer par `npm` / `npx`.
 
 ## Organisation
@@ -41,6 +41,9 @@ src/
     music.ts            musique générée avec Web Audio
   hooks/
     useDialogFocus.ts   focus des fenêtres modales
+  utils/
+    rand.ts             pseudo-aléatoire déterministe pour les décors
+    scrollToCenter.ts   centrage horizontal (navigation, carte)
   sections/             les écrans et chapitres
   components/           éléments partagés
 public/
@@ -71,7 +74,7 @@ Si une ancre change, mettre aussi à jour les liens, notamment `LINKS` dans `Hud
 ### Composants (`src/components/`)
 
 - `Hud` : barre du haut (navigation, son, succès). `ContactDock` : boutons flottants WhatsApp, email et CV (repliés derrière un seul bouton sous 640 px).
-- `FrameButton` : bouton du jeu, sons compris. À réutiliser pour les nouveaux boutons. Styles `.btn*` dans `index.css`.
+- `FrameButton` : lien au style des boutons du jeu, sons compris. À réutiliser pour les nouveaux liens. Styles `.btn*` dans `index.css`.
 - `ChapterTitle` : titre de chapitre.
 - `Reveal` (entrée des sections), `Card3D` (entrée des cartes ; la visibilité est mesurée sur son conteneur non transformé, à garder pour les cartes hautes sur mobile), `TiltCard` (inclinaison à la souris).
 - `Foliage` : lianes, branches et lumières en SVG. Le placement par section est dans `PRESETS`. `SectionFoliage` est le premier enfant d'une section `relative isolate`.
@@ -88,9 +91,8 @@ Commencer par `src/data/content.ts` :
 | `profile` | Identité et contacts. `whatsapp` : format international, chiffres seulement. Une valeur vide pour `whatsapp` ou `cv` masque le bouton correspondant. |
 | `projects`, `otherProjects` | Projets React, puis projets HTML/CSS/JS |
 | `quickFacts` | Papiers de l'avis de recrutement |
-| `languages` | Langues de la fiche du personnage |
 | `inventory` | Compétences |
-| `attributes` | Attributs de la fiche du personnage |
+| `attributes` | Attributs de la fiche du personnage (les langues viennent de la constante `languages`, au-dessus) |
 | `journey` | Étapes de la carte, avec leur position `map: [x, y]` |
 | `tavernLines` | Répliques de la taverne |
 
@@ -128,7 +130,7 @@ Il n'y a aucun fichier audio : les sons et la musique sont générés par le cod
 - Style BD/RPG forestier : contours à l'encre, aplats, parchemin, vert forêt et détails dorés.
 - Réutiliser les variables de `:root` dans `index.css` et les couleurs Tailwind associées (`bg-forest`, `text-parchment`, `border-ink`, `bg-gold`, etc.).
 - Deux polices : `font-display` (IM Fell English SC) pour les titres, `font-sans` (Nunito) pour le texte. Elles viennent de Google Fonts.
-- Pour les grandes surfaces, préférer les textures `.tex-paper` et `.tex-green` aux dégradés.
+- Pour les grandes surfaces, préférer les textures aux dégradés : `.tex-paper` et `.tex-green` dans le TSX, `var(--fill-paper)`, `var(--fill-paper-light)` et `var(--fill-green)` dans `index.css`.
 - Tailwind v4 est configuré dans `index.css` avec `@theme inline`. Il n'y a pas de `tailwind.config`.
 
 ## Conventions à respecter

@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import ChapterTitle from '../components/ChapterTitle'
 import SectionFoliage from '../components/Foliage'
@@ -38,7 +38,7 @@ function PinnedNote({
     >
       <div className="pinned-paper h-full">{children}</div>
       {pins.map((p, i) => (
-        <span key={i} className="pin" style={p as CSSProperties} aria-hidden="true" />
+        <span key={i} className="pin" style={p} aria-hidden="true" />
       ))}
       {outside}
     </motion.div>
@@ -68,12 +68,23 @@ function Seal() {
 }
 
 const PIN_TOP = { top: '-4px', left: 'calc(50% - 10px)' }
-/* Inclinaison et punaises de chaque papier d'info */
 const NOTE_STYLES: { rotate: number; pins: Pin[] }[] = [
   { rotate: -3, pins: [PIN_TOP] },
-  { rotate: 2.5, pins: [{ top: '6px', left: '8px' }, { top: '6px', right: '8px' }] },
+  {
+    rotate: 2.5,
+    pins: [
+      { top: '6px', left: '8px' },
+      { top: '6px', right: '8px' },
+    ],
+  },
   { rotate: 2, pins: [PIN_TOP] },
-  { rotate: -2, pins: [{ top: '6px', left: '10px' }, { bottom: '8px', right: '10px' }] },
+  {
+    rotate: -2,
+    pins: [
+      { top: '6px', left: '10px' },
+      { bottom: '8px', right: '10px' },
+    ],
+  },
 ]
 
 function InfoNote({ index }: { index: number }) {
@@ -128,7 +139,6 @@ export default function Recruit() {
           viewport={{ once: true, margin: '0px 0px -8% 0px' }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
-          {/* Planches dessinées, sans cadre */}
           <WoodBoard variant="wide" className="hidden lg:block" />
           <WoodBoard variant="medium" className="hidden md:block lg:hidden" />
           <WoodBoard variant="tall" className="md:hidden" />
@@ -142,7 +152,10 @@ export default function Recruit() {
                   <p className="mt-1 font-display text-[2rem] leading-none text-ink">Aventurier à engager</p>
                   {/* Portrait encadré comme sur la fiche du personnage */}
                   <div className="role-portrait relative mx-auto mt-4 aspect-square w-44 overflow-hidden">
-                    <LivingAvatar alt={`Portrait de ${profile.name}`} className="absolute bottom-0 left-1/2 aspect-square h-[108%] -translate-x-1/2" />
+                    <LivingAvatar
+                      alt={`Portrait de ${profile.name}`}
+                      className="absolute bottom-0 left-1/2 aspect-square h-[108%] -translate-x-1/2"
+                    />
                   </div>
                   <p className="mt-3 font-display text-3xl leading-none text-ink">{profile.name}</p>
                   <p className="mt-1 text-sm font-extrabold uppercase tracking-wide text-leaf">Développeur front-end React</p>

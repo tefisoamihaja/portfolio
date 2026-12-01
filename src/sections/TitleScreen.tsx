@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import FrameButton from '../components/FrameButton'
 import { profile } from '../data/content'
@@ -20,11 +20,11 @@ function GitHubIcon() {
 const FIREFLIES = Array.from({ length: 16 }, (_, i) => ({
   left: `${(i * 37 + 11) % 100}%`,
   top: `${(i * 53 + 23) % 85}%`,
-  dx: `${((i * 17) % 60) - 30}px`,
-  dy: `${((i * 29) % 50) - 25}px`,
-  t: `${6 + (i % 5)}s`,
-  d: `${(i % 7) * -1.3}s`,
-}))
+  '--dx': `${((i * 17) % 60) - 30}px`,
+  '--dy': `${((i * 29) % 50) - 25}px`,
+  '--t': `${6 + (i % 5)}s`,
+  '--d': `${(i % 7) * -1.3}s`,
+})) as CSSProperties[]
 
 export default function TitleScreen({ started }: { started: boolean }) {
   const ref = useRef<HTMLElement>(null)
@@ -34,18 +34,16 @@ export default function TitleScreen({ started }: { started: boolean }) {
   // -1 : aucun bouton sélectionné (ils restent blancs)
   const [active, setActive] = useState(-1)
 
-
-  // Parallaxe au défilement
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const scrollY = useTransform(scrollYProgress, [0, 1], ['0%', '25%'])
-
 
   // Vidéo en pause quand l'écran titre n'est plus visible (processeur, batterie)
   useEffect(() => {
     const el = video.current
     if (!el) return
     const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) el.play().catch(() => {}) // lecture automatique refusée : l'affiche reste visible
+      if (entry.isIntersecting)
+        el.play().catch(() => {}) // lecture automatique refusée : l'affiche reste visible
       else el.pause()
     })
     io.observe(el)
@@ -70,12 +68,7 @@ export default function TitleScreen({ started }: { started: boolean }) {
   }, [started, inView, active])
 
   return (
-    <section
-      ref={ref}
-      id="top"
-      className="relative isolate flex min-h-[100svh] items-center overflow-hidden"
-    >
-      {/* Décor */}
+    <section ref={ref} id="top" className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
       <motion.div className="absolute inset-[-4%] -z-20 overflow-hidden" style={{ y: reduce ? 0 : scrollY }}>
         {reduce ? (
           // Animations réduites : image fixe
@@ -126,16 +119,11 @@ export default function TitleScreen({ started }: { started: boolean }) {
         className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_75%_at_0%_100%,rgba(0,0,0,0.7)_0%,rgba(0,0,0,0.35)_45%,transparent_75%),linear-gradient(to_right,rgba(0,0,0,0.72)_0%,rgba(0,0,0,0.5)_35%,rgba(0,0,0,0.2)_58%,transparent_72%),linear-gradient(to_bottom,transparent_82%,var(--night)_100%)]"
       />
       <div aria-hidden="true" className="absolute inset-0 -z-10">
-        {FIREFLIES.map((f, i) => (
-          <span
-            key={i}
-            className="firefly"
-            style={{ left: f.left, top: f.top, ['--dx' as string]: f.dx, ['--dy' as string]: f.dy, ['--t' as string]: f.t, ['--d' as string]: f.d }}
-          />
+        {FIREFLIES.map((style, i) => (
+          <span key={i} className="firefly" style={style} />
         ))}
       </div>
 
-      {/* GitHub */}
       <motion.div
         className="absolute left-[max(0.75rem,env(safe-area-inset-left))] top-3 z-10 sm:left-[max(1rem,env(safe-area-inset-left))]"
         initial={{ opacity: 0, y: -20 }}
@@ -154,70 +142,69 @@ export default function TitleScreen({ started }: { started: boolean }) {
         </a>
       </motion.div>
 
-      {/* Logo + menu */}
       <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-24 sm:px-10">
-      <div className="mx-auto flex w-fit max-w-full flex-col items-center text-center sm:mx-0">
-        <motion.div className="max-sm:relative max-sm:z-10">
-          <motion.img
-            src="./ui/logo.webp"
-            alt="The React Crafter"
-            width={900}
-            height={440}
-            className="w-[min(84vw,460px,70svh)] drop-shadow-[0_14px_30px_rgba(0,0,0,0.55)]"
-            initial={{ opacity: 0, y: -30, scale: 0.9 }}
-            animate={started ? { opacity: 1, y: reduce ? 0 : [0, -8, 0], scale: 1 } : {}}
-            transition={{
-              opacity: { duration: 0.8, delay: 0.5 },
-              scale: { duration: 0.8, delay: 0.5 },
-              y: { duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1.3 },
-            }}
-          />
-        </motion.div>
+        <div className="mx-auto flex w-fit max-w-full flex-col items-center text-center sm:mx-0">
+          <div className="max-sm:relative max-sm:z-10">
+            <motion.img
+              src="./ui/logo.webp"
+              alt="The React Crafter"
+              width={900}
+              height={440}
+              className="w-[min(84vw,460px,70svh)] drop-shadow-[0_14px_30px_rgba(0,0,0,0.55)]"
+              initial={{ opacity: 0, y: -30, scale: 0.9 }}
+              animate={started ? { opacity: 1, y: reduce ? 0 : [0, -8, 0], scale: 1 } : {}}
+              transition={{
+                opacity: { duration: 0.8, delay: 0.5 },
+                scale: { duration: 0.8, delay: 0.5 },
+                y: { duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1.3 },
+              }}
+            />
+          </div>
 
-        <motion.h1
-          className="hero-tagline mt-5 font-display text-[clamp(1.1rem,3.4vw,1.5rem)] tracking-wide leading-snug text-parchment [text-shadow:0_2px_6px_rgba(0,0,0,0.9)]"
-          initial={{ opacity: 0 }}
-          animate={started ? { opacity: 1 } : {}}
-          transition={{ delay: 1.1, duration: 0.8 }}
-        >
-          {profile.name}, développeur front-end React
-          <br />
-          forge des interfaces web interactives.
-        </motion.h1>
+          <motion.h1
+            className="hero-tagline mt-5 font-display text-[clamp(1.1rem,3.4vw,1.5rem)] tracking-wide leading-snug text-parchment [text-shadow:0_2px_6px_rgba(0,0,0,0.9)]"
+            initial={{ opacity: 0 }}
+            animate={started ? { opacity: 1 } : {}}
+            transition={{ delay: 1.1, duration: 0.8 }}
+          >
+            {profile.name}, développeur front-end React
+            <br />
+            forge des interfaces web interactives.
+          </motion.h1>
 
-        <nav aria-label="Menu principal" className="mt-8 flex flex-col items-center gap-4">
-          {MENU.map((m, i) => (
-            <motion.div
-              key={m.href}
-              initial={{ opacity: 0, y: 20 }}
-              animate={started ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 1.4 + i * 0.12, type: 'spring', stiffness: 140, damping: 14 }}
-            >
-              <FrameButton
-                href={m.href}
-                variant={m.variant}
-                size="lg"
-                className={m.width}
-                active={active === i}
-                onMouseEnter={() => setActive(i)}
-                onMouseLeave={() => setActive(-1)}
-                onFocus={() => setActive(i)}
+          <nav aria-label="Menu principal" className="mt-8 flex flex-col items-center gap-4">
+            {MENU.map((m, i) => (
+              <motion.div
+                key={m.href}
+                initial={{ opacity: 0, y: 20 }}
+                animate={started ? { opacity: 1, y: 0 } : {}}
+                transition={{ delay: 1.4 + i * 0.12, type: 'spring', stiffness: 140, damping: 14 }}
               >
-                {m.label}
-              </FrameButton>
-            </motion.div>
-          ))}
-        </nav>
+                <FrameButton
+                  href={m.href}
+                  variant={m.variant}
+                  size="lg"
+                  className={m.width}
+                  active={active === i}
+                  onMouseEnter={() => setActive(i)}
+                  onMouseLeave={() => setActive(-1)}
+                  onFocus={() => setActive(i)}
+                >
+                  {m.label}
+                </FrameButton>
+              </motion.div>
+            ))}
+          </nav>
 
-        <motion.p
-          className="mt-6 hidden text-sm font-semibold text-parchment/70 [text-shadow:0_1px_4px_#000] md:block"
-          initial={{ opacity: 0 }}
-          animate={started ? { opacity: 1 } : {}}
-          transition={{ delay: 2.2 }}
-        >
-          ↑ ↓ pour choisir · Entrée pour valider
-        </motion.p>
-      </div>
+          <motion.p
+            className="mt-6 hidden text-sm font-semibold text-parchment/70 [text-shadow:0_1px_4px_#000] md:block"
+            initial={{ opacity: 0 }}
+            animate={started ? { opacity: 1 } : {}}
+            transition={{ delay: 2.2 }}
+          >
+            ↑ ↓ pour choisir · Entrée pour valider
+          </motion.p>
+        </div>
       </div>
     </section>
   )

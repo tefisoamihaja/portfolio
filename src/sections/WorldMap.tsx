@@ -5,18 +5,19 @@ import Card3D from '../components/Card3D'
 import SectionFoliage from '../components/Foliage'
 import { journey } from '../data/content'
 import { useGame } from '../game/GameContext'
-import type { MapPosition } from '../types'
+import type { JourneyKind, MapPosition } from '../types'
+import { scrollToCenter } from '../utils/scrollToCenter'
 
-const KIND_COLOR = {
+const KIND_COLOR: Record<JourneyKind, string> = {
   Formation: 'bg-sky',
   Expérience: 'bg-gold',
   'Aujourd’hui': 'bg-mosslight',
-} as const
+}
 
 /** Étoiles au-dessus d'un lieu visité : 3 pour un diplôme, 2 pour une expérience */
-const KIND_STARS = { Formation: 3, Expérience: 2, 'Aujourd’hui': 3 } as const
+const KIND_STARS: Record<JourneyKind, number> = { Formation: 3, Expérience: 2, 'Aujourd’hui': 3 }
 
-/** Repère de la carte : 100 × 60, étiré à la taille du cadre (2/1, ou 7/3 sur grand écran) */
+/** Repère de la carte : 100 × 60, étiré à la taille du cadre (2/1, ou 5/2 sur grand écran) */
 const W = 100
 const H = 60
 
@@ -55,10 +56,7 @@ export default function WorldMap() {
   useEffect(() => {
     const box = track.current
     const node = nodes.current[sel]
-    if (!box || !node || box.scrollWidth <= box.clientWidth) return
-    const r = node.getBoundingClientRect()
-    const b = box.getBoundingClientRect()
-    box.scrollTo({ left: box.scrollLeft + r.left - b.left - b.width / 2 + r.width / 2, behavior: reduce ? 'auto' : 'smooth' })
+    if (box && node) scrollToCenter(box, node, reduce ? 'auto' : 'smooth')
   }, [sel, reduce])
 
   const go = (i: number) => {
@@ -94,7 +92,6 @@ export default function WorldMap() {
           {/* La carte (défile sur petit écran) */}
           <div ref={track} className="slim-scroll overflow-x-auto rounded-[1.1rem]">
             <div role="group" aria-label="Carte du parcours" className="map-paper relative aspect-[2/1] min-w-[640px] lg:aspect-[5/2]">
-              {/* Décor : illustration 2D générée (prairie, lac et rivière, collines dorées) */}
               <img
                 src="./ui/map-bg.jpg"
                 alt=""
@@ -103,7 +100,6 @@ export default function WorldMap() {
                 loading="lazy"
                 className="absolute inset-0 h-full w-full rounded-[1rem] object-cover"
               />
-              {/* plis du papier, à peine visibles */}
               <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 h-full w-full">
                 {[25, 50, 75].map((x) => (
                   <line key={x} x1={x} y1="0" x2={x} y2={H} stroke="rgba(64,45,10,0.12)" strokeWidth="0.3" />
@@ -111,7 +107,6 @@ export default function WorldMap() {
                 <line x1="0" y1={H / 2} x2={W} y2={H / 2} stroke="rgba(64,45,10,0.08)" strokeWidth="0.3" />
               </svg>
 
-              {/* Rose des vents */}
               <svg viewBox="0 0 40 40" aria-hidden="true" className="map-compass absolute bottom-[5%] right-[2.5%] h-[16%] w-auto">
                 <circle cx="20" cy="20" r="17" fill="rgba(220,214,165,0.7)" stroke="var(--ink)" strokeWidth="1.5" />
                 <path d="M20 4 L23 20 L20 36 L17 20Z" fill="var(--gold)" stroke="var(--ink)" strokeWidth="1.2" strokeLinejoin="round" />
@@ -157,13 +152,11 @@ export default function WorldMap() {
                 })}
               </svg>
 
-              {/* Étapes */}
               {journey.map((j, i) => {
                 const on = i === sel
                 const visited = i <= sel
                 return (
                   <div key={j.title} className="absolute z-10 -translate-x-1/2 -translate-y-1/2" style={pct(j.map)}>
-                    {/* étoiles */}
                     <div
                       className={`absolute -top-6 left-1/2 flex -translate-x-1/2 gap-0.5 transition-opacity ${visited ? 'opacity-100' : 'opacity-0'}`}
                     >
@@ -208,10 +201,8 @@ export default function WorldMap() {
                       <span className="map-pedestal" aria-hidden="true" />
                     </motion.button>
 
-                    {/* année */}
                     <span className={`map-year ${on ? 'is-current' : ''}`}>{j.year}</span>
 
-                    {/* étiquette au survol */}
                     <AnimatePresence>
                       {hover === i && (
                         <motion.span
@@ -250,7 +241,6 @@ export default function WorldMap() {
             </div>
           </div>
 
-          {/* Fiche du lieu + navigation */}
           <div className="mt-3 grid items-center gap-4 md:grid-cols-[auto_1fr_auto]">
             <button
               type="button"

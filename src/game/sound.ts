@@ -3,7 +3,7 @@ let ctx: AudioContext | null = null
 
 function tone(freq: number, dur: number, type: OscillatorType = 'square', delay = 0, volume = 0.05) {
   try {
-    if (!ctx) ctx = new AudioContext()
+    ctx ??= new AudioContext()
     const t = ctx.currentTime + delay
     const osc = ctx.createOscillator()
     const gain = ctx.createGain()

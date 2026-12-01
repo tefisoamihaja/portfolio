@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 
 import { ACHIEVEMENTS } from '../data/achievements'
 import { useGame } from '../game/GameContext'
 import { profile } from '../data/content'
+import { scrollToCenter } from '../utils/scrollToCenter'
 import AchievementsPanel from './AchievementsPanel'
 
 const LINKS = [
@@ -68,10 +69,9 @@ export default function Hud({ visible }: { visible: boolean }) {
 
   // Chapitre en cours
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setCurrent('#' + e.target.id)),
-      { rootMargin: '-45% 0px -50% 0px' },
-    )
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && setCurrent('#' + e.target.id)), {
+      rootMargin: '-45% 0px -50% 0px',
+    })
     LINKS.forEach((l) => {
       const el = document.querySelector(l.href)
       if (el) io.observe(el)
@@ -83,10 +83,7 @@ export default function Hud({ visible }: { visible: boolean }) {
   useEffect(() => {
     const nav = navRef.current
     const link = nav?.querySelector('[aria-current]')
-    if (!nav || !link || nav.scrollWidth <= nav.clientWidth) return
-    const n = nav.getBoundingClientRect()
-    const l = link.getBoundingClientRect()
-    nav.scrollTo({ left: nav.scrollLeft + l.left - n.left - (n.width - l.width) / 2, behavior: reduce ? 'auto' : 'smooth' })
+    if (nav && link) scrollToCenter(nav, link, reduce ? 'auto' : 'smooth')
   }, [current, scrolled, reduce])
 
   // Rappel « meilleure expérience avec le son » : 3 s après le début,
@@ -165,7 +162,6 @@ export default function Hud({ visible }: { visible: boolean }) {
         )}
       </AnimatePresence>
 
-      {/* Boutons flottants : son + succès */}
       <div className="fixed right-[max(0.75rem,env(safe-area-inset-right))] top-3 z-40 flex gap-2 sm:right-[max(1rem,env(safe-area-inset-right))]">
         <IconButton label={soundOn ? 'Couper le son' : 'Activer le son'} onClick={toggleSound}>
           <img src={soundOn ? './ui/sound-on.png' : './ui/sound-off.png'} alt="" className="h-9 w-9" draggable={false} />
@@ -182,7 +178,6 @@ export default function Hud({ visible }: { visible: boolean }) {
         </IconButton>
       </div>
 
-      {/* Bulle de rappel pour le son */}
       <div className="fixed right-[max(0.75rem,env(safe-area-inset-right))] top-[68px] z-40 sm:right-[max(1rem,env(safe-area-inset-right))]">
         <AnimatePresence>
           {soundHint && (
@@ -194,7 +189,10 @@ export default function Hud({ visible }: { visible: boolean }) {
               className="parchment relative flex items-center gap-2 rounded-2xl py-2 pl-3 pr-2 text-sm font-bold"
             >
               {/* pointe vers le bouton du son */}
-              <span aria-hidden="true" className="absolute -top-[9px] right-[66px] h-4 w-4 rotate-45 border-l-[3px] border-t-[3px] border-ink bg-parchment" />
+              <span
+                aria-hidden="true"
+                className="absolute -top-[9px] right-[66px] h-4 w-4 rotate-45 border-l-[3px] border-t-[3px] border-ink bg-parchment"
+              />
               <button
                 type="button"
                 onClick={() => {
@@ -219,7 +217,6 @@ export default function Hud({ visible }: { visible: boolean }) {
         </AnimatePresence>
       </div>
 
-      {/* Panneau des succès */}
       <AchievementsPanel open={panel} onClose={closePanel} />
     </>
   )

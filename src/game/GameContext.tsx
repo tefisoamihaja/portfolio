@@ -53,7 +53,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([])
   const soundRef = useRef(soundOn) // lu par `play`, mis à jour dans `toggleSound`
 
-  // Musique de fond : suit le bouton son
   useEffect(() => {
     if (soundOn) music.start()
     else music.stop()
@@ -74,17 +73,14 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const closeCelebration = useCallback(() => setQueue((q) => q.slice(1)), [])
 
   const unlockedRef = useRef(unlocked)
-  const unlock = useCallback(
-    (id: AchievementId) => {
-      if (unlockedRef.current.has(id)) return
-      const next = new Set(unlockedRef.current).add(id)
-      unlockedRef.current = next
-      setUnlocked(next)
-      save('rc-achievements', [...next])
-      setQueue((q) => [...q, id])
-    },
-    [],
-  )
+  const unlock = useCallback((id: AchievementId) => {
+    if (unlockedRef.current.has(id)) return
+    const next = new Set(unlockedRef.current).add(id)
+    unlockedRef.current = next
+    setUnlocked(next)
+    save('rc-achievements', [...next])
+    setQueue((q) => [...q, id])
+  }, [])
 
   // Fanfare à chaque nouvelle célébration affichée
   const celebrating = queue[0] ?? null

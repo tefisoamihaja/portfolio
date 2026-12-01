@@ -34,7 +34,7 @@ export default function Inventory() {
   const { play, unlock } = useGame()
   const [tab, setTab] = useState<TabId>('all')
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
-  const [selName, setSelName] = useState('React') // React sélectionné par défaut
+  const [selName, setSelName] = useState('React')
 
   const items = inventory.filter((it) => tab === 'all' || it.type === tab)
   const item = inventory.find((it) => it.name === selName) ?? inventory[0]
@@ -119,9 +119,7 @@ export default function Inventory() {
             ))}
           </div>
 
-          {/* Le livre */}
           <div className="book relative">
-            {/* Plaque du titre, sur la couverture */}
             <div className="book-label absolute -top-6 left-1/2 z-10 -translate-x-1/2 lg:left-14 lg:translate-x-0">
               Grimoire des compétences
             </div>
@@ -132,7 +130,7 @@ export default function Inventory() {
                 id="inventory-panel"
                 role="tabpanel"
                 aria-labelledby={`tab-${TABS.indexOf(current)}`}
-                className="book-page book-page-left flex flex-col p-4 pt-8 sm:p-6 sm:pt-9"
+                className="book-page flex flex-col p-4 pt-8 sm:p-6 sm:pt-9"
               >
                 <div className="book-bar mb-4">
                   <span className="book-bar-dot" aria-hidden="true" />
@@ -198,7 +196,6 @@ export default function Inventory() {
                             className="h-[80%] w-[80%] object-contain"
                           />
                         </motion.button>
-                        {/* nom toujours visible : plus besoin de cliquer pour savoir ce que c'est */}
                         <span aria-hidden="true" className={`book-slot-name ${on ? 'is-selected' : ''}`}>
                           {it.name}
                         </span>
@@ -227,7 +224,7 @@ export default function Inventory() {
 
               {/* Page de droite : la fiche de l'objet, qui se tourne comme une page */}
               {/* masquée sur mobile (moins de 640 px) : la grille suffit, et le succès se débloque au clic sur un objet */}
-              <div className="book-page book-page-right relative hidden p-4 pt-8 sm:block sm:p-6 sm:pt-9" aria-live="polite" style={{ perspective: 1400 }}>
+              <div className="book-page relative hidden p-4 pt-8 sm:block sm:p-6 sm:pt-9" aria-live="polite" style={{ perspective: 1400 }}>
                 {/* pas de initial={false} ici : il bloquerait les animations en boucle du médaillon au premier affichage */}
                 <AnimatePresence mode="wait">
                   <motion.article
@@ -239,12 +236,9 @@ export default function Inventory() {
                     exit={reduce ? { opacity: 0 } : { opacity: 0, rotateY: 50 }}
                     transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    {/* Ruban du nom */}
                     <h3 className="book-ribbon">{item.name}</h3>
 
-                    {/* Médaillon */}
                     <div className="book-medallion relative mt-5">
-                      {/* reflets qui tournent lentement dans le médaillon */}
                       <span aria-hidden="true" className="book-medallion-glow" />
                       {/* ombre au sol qui respire avec l'objet */}
                       <motion.span
@@ -253,7 +247,6 @@ export default function Inventory() {
                         animate={reduce ? undefined : { scaleX: [1, 0.82, 1], opacity: [0.9, 0.55, 0.9] }}
                         transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
                       />
-                      {/* l'objet flotte et se balance doucement */}
                       <motion.img
                         src={item.icon}
                         alt=""
@@ -265,7 +258,6 @@ export default function Inventory() {
                           rotate: { duration: 6, repeat: Infinity, ease: 'easeInOut' },
                         }}
                       />
-                      {/* petites étincelles qui scintillent autour */}
                       {[
                         { pos: 'left-[16%] top-[20%]', size: 'h-4 w-4', delay: 0 },
                         { pos: 'right-[18%] top-[30%]', size: 'h-3 w-3', delay: 0.9 },
@@ -289,7 +281,6 @@ export default function Inventory() {
                       </span>
                     </div>
 
-                    {/* Encart de description */}
                     <div className="book-panel mt-5 w-full">
                       <p className="flex items-center gap-2 border-b-2 border-dashed border-ink/20 pb-2 font-display text-lg leading-tight">
                         {item.name}

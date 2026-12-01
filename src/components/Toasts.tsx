@@ -5,7 +5,10 @@ import { useGame } from '../game/GameContext'
 export default function Toasts() {
   const { toasts } = useGame()
   return (
-    <div aria-live="polite" className="pointer-events-none fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-[60] flex w-[min(92vw,360px)] -translate-x-1/2 flex-col gap-3 sm:left-4 sm:translate-x-0">
+    <div
+      aria-live="polite"
+      className="pointer-events-none fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-[60] flex w-[min(92vw,360px)] -translate-x-1/2 flex-col gap-3 sm:left-4 sm:translate-x-0"
+    >
       <AnimatePresence>
         {toasts.map((t) => (
           <motion.div

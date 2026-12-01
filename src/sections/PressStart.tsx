@@ -85,7 +85,8 @@ export default function PressStart({ open, onStart }: { open: boolean; onStart: 
             </div>
             <p className={`mt-6 font-display text-xl tracking-wide text-parchment ${ready ? 'blink' : 'opacity-60'}`}>
               {ready ? 'C’est parti !' : 'Chargement du monde…'}
-            </p>          </div>
+            </p>{' '}
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

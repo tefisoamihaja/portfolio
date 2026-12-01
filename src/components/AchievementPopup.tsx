@@ -17,13 +17,7 @@ function Star({ className, delay = 0 }: { className: string; delay?: number }) {
       animate={reduce ? { scale: 1, opacity: 1 } : { scale: [0, 1.2, 0.8, 1], opacity: [0, 1, 0.6, 1] }}
       transition={reduce ? { duration: 0 } : { delay: 0.5 + delay, duration: 1.6, repeat: Infinity, repeatType: 'reverse' }}
     >
-      <path
-        d={STAR_PATH}
-        fill="var(--gold)"
-        stroke="var(--ink)"
-        strokeWidth="1.2"
-        strokeLinejoin="round"
-      />
+      <path d={STAR_PATH} fill="var(--gold)" stroke="var(--ink)" strokeWidth="1.2" strokeLinejoin="round" />
     </motion.svg>
   )
 }
@@ -65,7 +59,6 @@ export default function AchievementPopup() {
           transition={{ duration: 0.3 }}
           onClick={closeCelebration}
         >
-          {/* Titre */}
           <motion.h2
             id="celebration-title"
             className="title-3d text-center text-[clamp(2.4rem,9vw,4.5rem)] leading-none"
@@ -76,7 +69,6 @@ export default function AchievementPopup() {
             Succès débloqué !
           </motion.h2>
 
-          {/* Médaillon + rayons */}
           <div className="relative mt-8 grid h-72 w-72 place-items-center sm:h-80 sm:w-80 [@media(max-height:760px)]:mt-2 [@media(max-height:760px)]:h-56 [@media(max-height:760px)]:w-56">
             <motion.div
               aria-hidden="true"
@@ -89,7 +81,10 @@ export default function AchievementPopup() {
                 rotate: { duration: 40, repeat: Infinity, ease: 'linear' },
               }}
             />
-            <div aria-hidden="true" className="absolute inset-[18%] rounded-full bg-[radial-gradient(circle,rgba(221,201,68,0.55),transparent_70%)] blur-xl" />
+            <div
+              aria-hidden="true"
+              className="absolute inset-[18%] rounded-full bg-[radial-gradient(circle,rgba(221,201,68,0.55),transparent_70%)] blur-xl"
+            />
 
             <motion.div
               className="relative grid h-44 w-44 place-items-center rounded-full border-4 border-gold bg-[radial-gradient(circle_at_40%_35%,#f6e892,var(--gold)_55%,#9c8b1f)] shadow-[0_0_0_4px_var(--ink),0_0_40px_8px_rgba(221,201,68,0.5)] sm:h-48 sm:w-48 [@media(max-height:760px)]:h-36 [@media(max-height:760px)]:w-36"
@@ -98,7 +93,11 @@ export default function AchievementPopup() {
               transition={{ type: 'spring', stiffness: 200, damping: 12, delay: 0.3 }}
             >
               <span aria-hidden="true" className="absolute inset-2 rounded-full border-2 border-forest/50" />
-              <img src={a.image} alt="" className="relative h-32 w-32 drop-shadow-[0_6px_8px_rgba(0,0,0,0.35)] sm:h-36 sm:w-36 [@media(max-height:760px)]:h-24 [@media(max-height:760px)]:w-24" />
+              <img
+                src={a.image}
+                alt=""
+                className="relative h-32 w-32 drop-shadow-[0_6px_8px_rgba(0,0,0,0.35)] sm:h-36 sm:w-36 [@media(max-height:760px)]:h-24 [@media(max-height:760px)]:w-24"
+              />
             </motion.div>
 
             <Star className="left-[12%] top-[14%] h-7 w-7" />
@@ -107,7 +106,6 @@ export default function AchievementPopup() {
             <Star className="bottom-[12%] right-[15%] h-8 w-8" delay={0.15} />
           </div>
 
-          {/* Nom + progression */}
           <motion.div
             className="text-center"
             initial={{ opacity: 0, y: 20 }}
@@ -122,15 +120,20 @@ export default function AchievementPopup() {
             </p>
           </motion.div>
 
-          {/* Bandeau : le journal des succès */}
           <motion.div
             className="relative mt-8 w-full max-w-xl py-4 [@media(max-height:760px)]:mt-4 [@media(max-height:760px)]:py-3"
             initial={{ opacity: 0, scaleX: 0.6 }}
             animate={{ opacity: 1, scaleX: 1 }}
             transition={{ delay: 0.7, duration: 0.4 }}
           >
-            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--gold),transparent)]" />
-            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(90deg,transparent,var(--gold),transparent)]" />
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--gold),transparent)]"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(90deg,transparent,var(--gold),transparent)]"
+            />
             <p className="text-center font-display text-sm uppercase tracking-[0.2em] text-parchment/85">Journal de l’aventurier</p>
             <ul className="mt-3 flex justify-center gap-3">
               {ACHIEVEMENTS.map((x) => {

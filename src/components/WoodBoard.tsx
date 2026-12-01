@@ -1,13 +1,11 @@
+import { rand } from '../utils/rand'
+
 /* ───────── Panneau en bois dessiné à la main (SVG) ─────────
    Planches irrégulières, bouts inégaux, trait encre du site, aplats olive de la taverne.
    Le SVG s'étire sur toute la zone (preserveAspectRatio="none") ; vector-effect garde
    l'épaisseur du trait constante. Valeurs pseudo-aléatoires fixes : le dessin ne bouge pas. */
 const VB_W = 1000
 const PLANK_COLORS = ['#a39553', '#978948', '#a99a58', '#8f8243', '#9e904e', '#948646']
-const rand = (n: number) => {
-  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453
-  return x - Math.floor(x)
-}
 
 /**
  * Génère les planches. `sx` / `sy` : nombre d'unités du viewBox par pixel affiché,

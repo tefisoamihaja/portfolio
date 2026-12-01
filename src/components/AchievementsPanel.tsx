@@ -41,7 +41,6 @@ export default function AchievementsPanel({ open, onClose }: { open: boolean; on
             onClick={(e) => e.stopPropagation()}
           >
             <div className="max-h-[86dvh] overflow-y-auto px-5 pb-8 pt-6 sm:px-10 sm:pb-10">
-              {/* En-tête */}
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <img src="./ui/achievements.png" alt="" className="h-11 w-11" />
@@ -57,7 +56,6 @@ export default function AchievementsPanel({ open, onClose }: { open: boolean; on
                 </button>
               </div>
 
-              {/* Compteur + piste de progression */}
               <div className="mt-7 flex items-center gap-4 sm:gap-6">
                 <div className="flex shrink-0 flex-col items-center">
                   <div className="grid h-20 w-20 place-items-center rounded-full tex-green border-[3px] border-gold shadow-[0_0_0_3px_var(--ink),0_0_18px_rgba(221,201,68,0.35)] sm:h-24 sm:w-24">
@@ -116,7 +114,6 @@ export default function AchievementsPanel({ open, onClose }: { open: boolean; on
                 </ol>
               </div>
 
-              {/* Succès */}
               <ul className="mt-8 grid gap-x-8 gap-y-5 pl-3 sm:grid-cols-2">
                 {ACHIEVEMENTS.map((a) => {
                   const ok = unlocked.has(a.id)

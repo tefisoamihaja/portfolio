@@ -64,10 +64,9 @@ export default function Tavern() {
         <ChapterTitle chapter="Chapitre VI" title="La taverne" />
 
         <div ref={ref}>
-          <Card3D className="tavern-scene tavern-frame relative">
+          <Card3D className="tavern-frame relative">
             {/* Scène façon dialogue de jeu : Tefy en grand à gauche, devant la boîte de dialogue */}
             <div className="relative overflow-hidden rounded-[1.3rem] md:h-[470px]">
-              {/* Décor : intérieur de taverne en 2D (lineart + couleurs simples, style de l'image du héros) */}
               <img
                 src="./ui/tavern-bg.jpg"
                 alt=""
@@ -77,7 +76,6 @@ export default function Tavern() {
                 className="absolute inset-0 h-full w-full object-cover object-[50%_35%]"
               />
 
-              {/* Le PNJ : une expression par réplique */}
               <div className="relative z-20 h-[320px] sm:h-[380px] md:absolute md:inset-y-0 md:left-[2%] md:h-full md:w-[34%]">
                 <TalkingAvatar
                   expression={line}
@@ -97,7 +95,6 @@ export default function Tavern() {
                   className="tavern-box relative block min-h-[186px] w-full cursor-pointer px-6 pb-16 pt-10 text-left text-ink md:pl-14"
                   aria-label={typing ? 'Afficher tout le texte' : last ? 'Dialogue terminé' : 'Réplique suivante'}
                 >
-                  {/* nom, dans un encadré au style des boutons, posé sur le bord de la boîte */}
                   <span className="absolute -top-5 left-5 md:left-12">
                     <span className="btn is-active btn-static font-display text-xl tracking-[0.08em]">{profile.name}</span>
                   </span>
@@ -107,7 +104,6 @@ export default function Tavern() {
                     <span className="invisible">{text.slice(chars)}</span>
                   </p>
 
-                  {/* progression : un losange par réplique */}
                   <span className="absolute bottom-6 left-6 flex gap-1.5 md:left-14" aria-hidden="true">
                     {tavernLines.map((_, i) => (
                       <span
