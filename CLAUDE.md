@@ -152,6 +152,10 @@ Il n'y a aucun fichier audio : les sons et la musique sont générés par le cod
 
 ## Mise en ligne
 
-Lancer `npm run build`, puis publier le contenu de `dist/` sur un hébergement statique. Une fois l'adresse définitive connue, remplacer `VOTRE-DOMAINE` et activer `og:url`, `og:image` (et ses dimensions), `twitter:image` et `canonical` dans `index.html` (bloc en commentaire). Les adresses doivent être absolues, sinon l’aperçu de partage n’a pas d’image. Si `profile` ou `languages` change, mettre aussi à jour le JSON-LD et le bloc `noscript` de `index.html`.
+Le site est en ligne sur Vercel : https://portfolio-seven-tan-75.vercel.app
+
+Les balises de partage de `index.html` sont actives avec cette adresse : `og:url`, `og:image` (`ui/hero-bg.jpg`, 1689 × 931), `twitter:image`, `canonical` et `url` du JSON-LD. Si l’adresse change, la remplacer partout dans `index.html`. Les adresses doivent rester absolues, sinon l’aperçu de partage n’a pas d’image. Si `hero-bg.jpg` change, mettre à jour ses dimensions et sa description. Si `profile` ou `languages` change, mettre aussi à jour le JSON-LD et le bloc `noscript`.
+
+Pour un autre hébergement statique : lancer `npm run build`, puis publier le contenu de `dist/`.
 
 Le site et le CV contiennent des coordonnées personnelles (email, WhatsApp, photo). Ne pas publier ou déployer le projet sans l'accord de la personne qui demande la modification.

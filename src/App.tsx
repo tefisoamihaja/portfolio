@@ -53,7 +53,8 @@ export default function App() {
             <Tavern />
           </Reveal>
         </main>
-        <footer className="border-t-[3px] border-ink bg-forest py-8 pl-4 pr-20 text-center sm:pr-4 text-sm text-parchment/70">
+        {/* mobile : espace sous le texte (pb-24) pour le bouton de contact flottant */}
+        <footer className="border-t-[3px] border-ink bg-forest px-4 pb-24 pt-8 text-center sm:pb-8 text-sm text-parchment/70">
           <p>
             © {new Date().getFullYear()} {profile.fullName} · Fait avec React, TypeScript, Tailwind CSS et Framer Motion
           </p>

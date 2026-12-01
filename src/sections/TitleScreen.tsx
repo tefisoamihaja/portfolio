@@ -156,7 +156,7 @@ export default function TitleScreen({ started }: { started: boolean }) {
 
       {/* Logo + menu */}
       <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-24 sm:px-10">
-      <div className="flex w-fit max-w-full flex-col items-center text-center">
+      <div className="mx-auto flex w-fit max-w-full flex-col items-center text-center sm:mx-0">
         <motion.div>
           <motion.img
             src="./ui/logo.webp"
