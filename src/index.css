@@ -831,6 +831,34 @@ button:focus-visible {
   border-bottom: 2px dashed rgba(5, 33, 27, 0.3);
 }
 
+/* Texte sous le logo, sur mobile : brume vert nuit sur toute la largeur, fondue en haut et en bas,
+   car il passe devant les nuages clairs. Elle reste derrière le logo et les boutons.
+   Opacité choisie pour garder un contraste d'au moins 4,5:1 même sur du blanc pur. */
+@media (width < 40rem) {
+  .hero-tagline {
+    position: relative;
+    isolation: isolate;
+  }
+  .hero-tagline::before {
+    content: "";
+    position: absolute;
+    inset: -64px calc(50% - 50vw);
+    z-index: -1;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(5, 33, 27, 0.2) 18px,
+      rgba(5, 33, 27, 0.6) 42px,
+      rgba(5, 33, 27, 0.78) 60px,
+      rgba(5, 33, 27, 0.78) calc(100% - 60px),
+      rgba(5, 33, 27, 0.6) calc(100% - 42px),
+      rgba(5, 33, 27, 0.2) calc(100% - 18px),
+      transparent
+    );
+    pointer-events: none;
+  }
+}
+
 /* Lucioles */
 @keyframes firefly {
   0%, 100% { transform: translate(0, 0); opacity: 0.2; }

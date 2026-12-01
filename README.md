@@ -30,4 +30,4 @@ React 18 · Vite · TypeScript · Tailwind CSS v4 · Framer Motion
 - Images : `public/ui/` (fond du hero, logo, décors ; les grands visuels sont en WebP) et `public/projects/` (captures).
 - `_archive/` : anciens visuels inutilisés et PNG d’origine des visuels convertis en WebP, gardés hors de `public/` pour ne pas être copiés dans `dist/`. Ce dossier n’est pas versionné (voir `.gitignore`) et n’existe que sur ce PC.
 - CV : déposer le PDF dans `public/` et renseigner `profile.cv`.
-- Site en ligne : https://portfolio-seven-tan-75.vercel.app (Vercel). `og:url`, `og:image`, `twitter:image`, `canonical` et le JSON-LD de `index.html` utilisent cette adresse : les mettre à jour si elle change.
+- Site en ligne : https://portfolio-tefy.vercel.app (Vercel). `og:url`, `og:image`, `twitter:image`, `canonical` et le JSON-LD de `index.html` utilisent cette adresse : les mettre à jour si elle change.

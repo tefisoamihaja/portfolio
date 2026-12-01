@@ -152,7 +152,7 @@ Il n'y a aucun fichier audio : les sons et la musique sont générés par le cod
 
 ## Mise en ligne
 
-Le site est en ligne sur Vercel : https://portfolio-seven-tan-75.vercel.app
+Le site est en ligne sur Vercel : https://portfolio-tefy.vercel.app
 
 Les balises de partage de `index.html` sont actives avec cette adresse : `og:url`, `og:image` (`ui/hero-bg.jpg`, 1689 × 931), `twitter:image`, `canonical` et `url` du JSON-LD. Si l’adresse change, la remplacer partout dans `index.html`. Les adresses doivent rester absolues, sinon l’aperçu de partage n’a pas d’image. Si `hero-bg.jpg` change, mettre à jour ses dimensions et sa description. Si `profile` ou `languages` change, mettre aussi à jour le JSON-LD et le bloc `noscript`.
 

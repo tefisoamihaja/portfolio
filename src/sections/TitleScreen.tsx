@@ -157,7 +157,7 @@ export default function TitleScreen({ started }: { started: boolean }) {
       {/* Logo + menu */}
       <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-24 sm:px-10">
       <div className="mx-auto flex w-fit max-w-full flex-col items-center text-center sm:mx-0">
-        <motion.div>
+        <motion.div className="max-sm:relative max-sm:z-10">
           <motion.img
             src="./ui/logo.webp"
             alt="The React Crafter"
@@ -175,7 +175,7 @@ export default function TitleScreen({ started }: { started: boolean }) {
         </motion.div>
 
         <motion.h1
-          className="mt-5 font-display text-[clamp(1.1rem,3.4vw,1.5rem)] tracking-wide leading-snug text-parchment [text-shadow:0_2px_6px_rgba(0,0,0,0.9)]"
+          className="hero-tagline mt-5 font-display text-[clamp(1.1rem,3.4vw,1.5rem)] tracking-wide leading-snug text-parchment [text-shadow:0_2px_6px_rgba(0,0,0,0.9)]"
           initial={{ opacity: 0 }}
           animate={started ? { opacity: 1 } : {}}
           transition={{ delay: 1.1, duration: 0.8 }}
