@@ -80,7 +80,15 @@ export default function Inventory() {
         <ChapterTitle
           chapter="Chapitre III"
           title="Inventaire"
-          intro="Le grimoire des objets récoltés au fil des quêtes. Choisis une page, puis un objet pour l’inspecter."
+          intro={
+            <>
+              {/* mobile : la carte de détail est masquée, donc pas d'invitation à inspecter un objet */}
+              <span className="sm:hidden">Choisis une page pour voir les objets récoltés.</span>
+              <span className="hidden sm:inline">
+                Le grimoire des objets récoltés au fil des quêtes. Choisis une page, puis un objet pour l’inspecter.
+              </span>
+            </>
+          }
         />
 
         <Card3D className="relative mx-auto max-w-5xl lg:pl-24">

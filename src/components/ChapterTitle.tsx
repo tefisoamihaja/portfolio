@@ -1,7 +1,8 @@
+import type { ReactNode } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 
 /** Titre de chapitre : petit sur-titre + bannière en relief */
-export default function ChapterTitle({ chapter, title, intro }: { chapter: string; title: string; intro?: string }) {
+export default function ChapterTitle({ chapter, title, intro }: { chapter: string; title: string; intro?: ReactNode }) {
   const reduce = useReducedMotion()
   return (
     <motion.header
