@@ -218,7 +218,8 @@ export default function Inventory() {
               </div>
 
               {/* Page de droite : la fiche de l'objet, qui se tourne comme une page */}
-              <div className="book-page book-page-right relative p-4 pt-8 sm:p-6 sm:pt-9" aria-live="polite" style={{ perspective: 1400 }}>
+              {/* masquée sur mobile (moins de 640 px) : la grille suffit, et le succès se débloque au clic sur un objet */}
+              <div className="book-page book-page-right relative hidden p-4 pt-8 sm:block sm:p-6 sm:pt-9" aria-live="polite" style={{ perspective: 1400 }}>
                 {/* pas de initial={false} ici : il bloquerait les animations en boucle du médaillon au premier affichage */}
                 <AnimatePresence mode="wait">
                   <motion.article
